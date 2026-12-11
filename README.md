@@ -1,0 +1,27 @@
+# Snake Survivor
+
+Rozszerzona gra Snake (plansza 12×12) jako środowisko uczenia ze wzmocnieniem w standardzie Gymnasium.
+Projekt na przedmiot „Uczenie się ze wzmocnieniem”.
+
+## Uruchomienie
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python -m src.play
+```
+
+Sterowanie w `src.play`: strzałki. Polecenia uruchamiamy z katalogu głównego repozytorium.
+
+## Struktura
+
+```
+src/
+  config.py    stałe środowiska
+  board.py     plansza
+  snake.py     wąż i jego ruch
+  env.py       środowisko SnakeEnv (reset, step, render)
+  renderer.py  wizualizacja pygame
+  play.py      ręczna gra
+```
