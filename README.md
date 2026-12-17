@@ -22,6 +22,8 @@ src/
   board.py     plansza
   snake.py     wąż i jego ruch
   fruits.py    typy owoców, losowanie i czas życia bonusu
+  observation.py  reprezentacja A (kompaktowa, 432 stany)
+  reward.py    funkcja nagrody i reward shaping
   env.py       środowisko SnakeEnv (reset, step, render)
   renderer.py  wizualizacja pygame
   play.py      ręczna gra

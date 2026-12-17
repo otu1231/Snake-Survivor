@@ -42,3 +42,7 @@ class Snake:
 
     def hits_itself(self):
         return self.head in list(self.body)[1:]
+
+    def blocking_cells(self):
+        body = list(self.body)
+        return set(body if self.pending_growth else body[:-1])

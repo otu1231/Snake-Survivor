@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+from .board import manhattan
 from .config import BONUS_LIFETIME, BONUS_SPAWN_PROB, GOLDEN_PROB, MAX_POISON, POISON_SPAWN_PROB
 
 
@@ -14,6 +15,7 @@ NORMAL = FruitType("zwykly", 10, 1)
 GOLDEN = FruitType("zloty", 30, 2)
 POISON = FruitType("trujacy", -15, -1)
 BONUS = FruitType("bonus", 20, 0)
+POSITIVE = (NORMAL, GOLDEN, BONUS)
 
 
 @dataclass
@@ -35,6 +37,10 @@ class Fruits:
 
     def count(self, kind):
         return sum(fruit.kind is kind for fruit in self.items)
+
+    def nearest_positive(self, cell):
+        targets = [fruit for fruit in self.items if fruit.kind in POSITIVE]
+        return min(targets, key=lambda fruit: manhattan(fruit.cell, cell), default=None)
 
     def eat(self, cell):
         for fruit in self.items:
