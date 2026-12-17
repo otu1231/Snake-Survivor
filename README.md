@@ -21,6 +21,7 @@ src/
   config.py    stałe środowiska
   board.py     plansza
   snake.py     wąż i jego ruch
+  fruits.py    typy owoców, losowanie i czas życia bonusu
   env.py       środowisko SnakeEnv (reset, step, render)
   renderer.py  wizualizacja pygame
   play.py      ręczna gra

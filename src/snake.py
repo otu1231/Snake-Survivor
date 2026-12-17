@@ -1,5 +1,7 @@
 from collections import deque
 
+from .config import MIN_LENGTH
+
 # Kierunki zgodnie z ruchem wskazówek zegara: góra, prawo, dół, lewo.
 DIRECTIONS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
 STRAIGHT, LEFT, RIGHT = 0, 1, 2
@@ -28,6 +30,14 @@ class Snake:
         if self.pending_growth > 0:
             self.pending_growth -= 1
         else:
+            self.body.pop()
+
+    def resize(self, delta):
+        if delta >= 0:
+            self.pending_growth += delta
+        elif self.pending_growth > 0:
+            self.pending_growth -= 1
+        elif len(self.body) > MIN_LENGTH:
             self.body.pop()
 
     def hits_itself(self):
