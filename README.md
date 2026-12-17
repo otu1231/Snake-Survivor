@@ -12,7 +12,7 @@ python -m pip install -r requirements.txt
 python -m src.play
 ```
 
-Sterowanie w `src.play`: strzałki. Polecenia uruchamiamy z katalogu głównego repozytorium.
+Sterowanie w `src.play`: strzałki. Opcje: `--debug` (obserwacja i nagroda w każdym kroku), `--shaping` (reward shaping), `--level N` (poziom curriculum). Polecenia uruchamiamy z katalogu głównego repozytorium.
 
 ## Struktura
 
